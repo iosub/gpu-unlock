@@ -28,6 +28,9 @@ Desde el 9 de noviembre el PC arranca por la entrada de desbloqueo (`C:\start-un
   `unlock-skipped-gpu-untouched` y Windows arranca con la GPU bloqueada. Quitar Fast Boot no lo eliminó.
 - **Pendiente de probar, sin prisa:** desbloqueo sin pantalla con el modo `GU_HEADLESS_RESEARCH` del código. Exige
   recompilar y firmar `HANDOFF.EFI` y `UNLOCK.EFI`, y nunca se ha probado en este equipo.
+- **Pendiente, en la misma recompilación:** que ningún fallo deje el PC parado en `HANDOFF STOPPED`, porque Iosu a veces
+  reinicia en remoto y no puede pulsar el botón. Si la GPU no se ha tocado (registro lleno, fallo al preparar), arrancar
+  Windows directamente; la versión para USB del código ya lo hace. Decidir aparte qué hacer si falla a mitad del desbloqueo.
 
 ## Resultados: entrenamiento
 

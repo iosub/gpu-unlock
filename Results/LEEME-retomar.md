@@ -16,6 +16,19 @@ Nada obligatorio pendiente. Solo si un día quiere entrenar con el desbloqueo:
 2. Probar el arranque sin `U` por F8, y hacer varios ciclos de apagar y encender antes de usar `C:\start-unlock.ps1`.
 3. Medir un trabajo real de Virtus Create: las cifras de abajo son con ejemplos de prueba.
 
+## Arranque por defecto con desbloqueo (2026-12-01)
+
+Desde el 9 de noviembre el PC arranca por la entrada de desbloqueo (`C:\start-unlock.ps1`). Lo aprendido:
+
+- **El menú F8 resalta Windows aunque la entrada por defecto real sea `GPU UNLOCK`.** No indica el orden guardado.
+- **Límite de 100 registros:** `HANDOFF.EFI` crea `E:\RTX3090-UNLOCK\HANDOFF00.TXT` a `HANDOFF99.TXT` y con los 100 ocupados se
+  para con `HANDOFF STOPPED`. Pasó el 1 de diciembre. Solución puesta: `limpiar-handoff.cmd` en la carpeta de Inicio de
+  Windows borra los antiguos y deja los 10 más recientes. Sin recompilar.
+- **Sin pantalla no desbloquea:** si la BIOS no tiene salida de vídeo al encender (gafas sin imagen), el registro dice
+  `unlock-skipped-gpu-untouched` y Windows arranca con la GPU bloqueada. Quitar Fast Boot no lo eliminó.
+- **Pendiente de probar, sin prisa:** desbloqueo sin pantalla con el modo `GU_HEADLESS_RESEARCH` del código. Exige
+  recompilar y firmar `HANDOFF.EFI` y `UNLOCK.EFI`, y nunca se ha probado en este equipo.
+
 ## Resultados: entrenamiento
 
 Qwen3.8-27B en 4 bits, LoRA, 30 pasos, tope de VRAM de 21 GB. Con ejemplos de prueba, no preguntas reales.

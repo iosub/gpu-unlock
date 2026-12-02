@@ -26,11 +26,16 @@ Desde el 9 de noviembre el PC arranca por la entrada de desbloqueo (`C:\start-un
   Windows borra los antiguos y deja los 10 más recientes. Sin recompilar.
 - **Sin pantalla no desbloquea:** si la BIOS no tiene salida de vídeo al encender (gafas sin imagen), el registro dice
   `unlock-skipped-gpu-untouched` y Windows arranca con la GPU bloqueada. Quitar Fast Boot no lo eliminó.
-- **Pendiente de probar, sin prisa:** desbloqueo sin pantalla con el modo `GU_HEADLESS_RESEARCH` del código. Exige
-  recompilar y firmar `HANDOFF.EFI` y `UNLOCK.EFI`, y nunca se ha probado en este equipo.
-- **Pendiente, en la misma recompilación:** que ningún fallo deje el PC parado en `HANDOFF STOPPED`, porque Iosu a veces
-  reinicia en remoto y no puede pulsar el botón. Si la GPU no se ha tocado (registro lleno, fallo al preparar), arrancar
-  Windows directamente; la versión para USB del código ya lo hace. Decidir aparte qué hacer si falla a mitad del desbloqueo.
+- **Versión nueva desde el 1 de diciembre** (`Windows-GPU-UNLOCK`, commit `e4fba9a`), hecha porque Iosu a veces reinicia
+  en remoto y no puede pulsar el botón:
+  - Sin pantalla también desbloquea. Probado ese día a las 22:23: `handles=0`, `FINAL status=0 attempted=1 clean=1`.
+  - Con pantalla sigue desbloqueando. Probado a las 22:13.
+  - Registro lleno, teclado que falla o ficheros que faltan ya no paran el arranque: sigue a Windows.
+  - Si el desbloqueo falla a mitad, deja la variable `GpuUnlockFailed`, hace un reinicio en frío y el arranque siguiente
+    va a Windows sin desbloquear. Este camino no se ha podido probar en el equipo.
+- **Copia de la versión anterior:** `E:\EFI\WindowsGPUUnlock\PREV-20261201\` y `C:\IA\firmware-unlock\backup-20261201-EFI\`.
+- **Firmar:** `signtool sign /fd SHA256 /sha1 <huella>` sobre el `.EFI` de `unlock\build\...\internal\`, después
+  `boot\build.ps1 -WindowsIfUntouched` (lleva dentro la huella del `UNLOCK.EFI` ya firmado) y firmar `HANDOFF.EFI`.
 
 ## Resultados: entrenamiento
 
